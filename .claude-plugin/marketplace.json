@@ -1,0 +1,14 @@
+{
+  "name": "bask",
+  "description": "Claude Code を迷わず始めるための、BASK のパッケージの棚です。",
+  "owner": {
+    "name": "BASK"
+  },
+  "plugins": [
+    {
+      "name": "code-starter",
+      "source": "./plugins/code-starter",
+      "description": "Claude Code はじめの土台。作業のフォルダに、AI への決まり（CLAUDE.md）・引き継ぎのメモ（HANDOFF）・フォルダ・守りの設定を、質問しながら作ります。"
+    }
+  ]
+}

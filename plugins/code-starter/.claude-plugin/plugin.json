@@ -1,0 +1,9 @@
+{
+  "name": "code-starter",
+  "displayName": "Claude Code はじめの土台",
+  "version": "0.2.0",
+  "description": "Claude Code を初めて使う人のために、作業のフォルダに土台（CLAUDE.md・引き継ぎのメモ・フォルダ3つ・守りの設定）を作り（もう使っているフォルダでは足りない物だけ足し）、作業の終わりに引き継ぎのメモを書き直します。",
+  "author": {
+    "name": "BASK"
+  }
+}
