@@ -14,6 +14,7 @@
 - **直して出すたびに版を上げる**：そのパッケージの `.claude-plugin/plugin.json` の `version` と、`README.md` の変更の記録
 - **使う人は Claude Code を初めて使う人**：スキルの文・説明は、IT が苦手な人に分かる言葉で書く。ターミナルのコマンドを使わせない
 - 試しに入れるときは `claude --plugin-dir ./plugins/code-starter`（ほかのパッケージはその名前に変える）。形の点検は `claude plugin validate --strict .`。人が画面で確かめる手順は `tests/画面で確かめること.md`
+- 人に渡す ZIP は `python3 -I tools/make_zip.py code-starter` で作り（`dist/`・Git には入れない）、`python3 -I tests/run_tests.py --zip dist/…` で ZIP そのものを確かめる。版を出すときは、同じ ZIP を GitHub の Releases に `code-starter.zip` の名前で付ける（README のリンクが指している）
 - 人に渡すコマンドは、そのまま貼れる形で書く（`<…>` の「ここを入れ替える」書き方はしない＝ターミナルでは `<` が特別な記号）
 
 ## Git

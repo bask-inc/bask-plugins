@@ -3,7 +3,7 @@
 一時フォルダを作り、claude -p に答えを渡して動かし、結果を点検する。
 GitHub では流さない（Claude のログインが要るため）。出す前に PC で1回流す。
 
-使い方: python3 -I tests/run_tests.py [--words <公開できない言葉の一覧>] [--only 1,2]
+使い方: python3 -I tests/run_tests.py [--words <公開できない言葉の一覧>] [--only 1,2] [--zip dist/code-starter.zip]
 """
 from __future__ import annotations
 
@@ -18,12 +18,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugins" / "code-starter"
+LOAD = PLUGIN  # 読み込む物。--zip のときは、人に渡す ZIP そのもの
 ANSWERS = "①社内の資料づくり ②テスト太郎（テスト株式会社） ③なし ④やさしく、専門用語に説明つきで"
 TIMEOUT = 600
 
 
 def claude(cwd: Path, prompt: str, extra: list[str] | None = None) -> str:
-    cmd = ["nice", "-n", "10", "claude", "-p", prompt, "--plugin-dir", str(PLUGIN)] + (extra or [])
+    cmd = ["nice", "-n", "10", "claude", "-p", prompt, "--plugin-dir", str(LOAD)] + (extra or [])
     env = dict(os.environ, CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT, env=env)
     return r.stdout + r.stderr
@@ -60,7 +61,13 @@ def main() -> int:
     ap.add_argument("--words")
     ap.add_argument("--only", help="流す番号（例 1,3）")
     ap.add_argument("--keep", action="store_true", help="一時フォルダを消さずに残す")
+    ap.add_argument("--zip", help="フォルダの代わりに、この ZIP を読み込んで確かめる")
     a = ap.parse_args()
+    if a.zip:
+        global LOAD
+        LOAD = Path(a.zip).resolve()
+        if not LOAD.is_file():
+            ap.error(f"ZIP が見つかりません: {LOAD}")
     only = {int(x) for x in a.only.split(",")} if a.only else None
     base = Path(tempfile.mkdtemp(prefix="code-starter-test-"))
     results: list[tuple[str, bool, str]] = []

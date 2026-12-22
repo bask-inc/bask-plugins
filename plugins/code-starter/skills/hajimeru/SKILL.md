@@ -37,7 +37,7 @@ allowed-tools: Read Write(*) Edit(*) Bash(ls -A) Bash(ls -A *)
 3. 次の物は数えない：`.DS_Store`・`.localized`・`Thumbs.db`・`desktop.ini`・`.claude/settings.local.json`。
 4. **空のとき**：「フォルダの中は空でした。これから作業場の土台を作ります。4つだけ質問させてください」と伝えて、手順2へ。
 5. **何かあるとき**：
-   1. `CLAUDE.md` があれば Read で読み、`templates/足す行.md` の行のうち、同じ意味の決まりが**まだ無い**物を選ぶ（似た決まりがあれば足さない）。
+   1. `CLAUDE.md` があれば Read で読み、`templates/add-lines.md` の行のうち、同じ意味の決まりが**まだ無い**物を選ぶ（似た決まりがあれば足さない）。
    2. `.claude/settings.json` があれば Read で読み、`templates/settings.json.tmpl` の行のうち、まだ無い物を選ぶ。読めない形（壊れている）なら、触らないことにする。
    3. 次の形で一覧を見せ、「この形で進めてよいですか？」と聞く。OK をもらってから次へ。
       ```
@@ -66,7 +66,7 @@ allowed-tools: Read Write(*) Edit(*) Bash(ls -A) Bash(ls -A *)
 ## 3. 1つずつ作る・足す
 
 ひな形はこのスキルの隣の `templates/` にある。Read で読み、`{…}` の所を答えで埋める。
-**1つ作る・足すたびに、`templates/説明.md` の該当する1行をそのまま伝える。** すでにあって使うだけの物は、まとめて「〇〇はそのまま使います」と一言だけ。
+**1つ作る・足すたびに、`templates/explain.md` の該当する1行をそのまま伝える。** すでにあって使うだけの物は、まとめて「〇〇はそのまま使います」と一言だけ。
 
 1. `CLAUDE.md`
    - **無いとき**：`templates/CLAUDE.md.tmpl` から Write で作る。
@@ -76,7 +76,7 @@ allowed-tools: Read Write(*) Edit(*) Bash(ls -A) Bash(ls -A *)
      - `{④の答え}` は④の答えを1行に。特になければ「やさしく、結論から話す」。
      - 30行を超えないこと。
      - `@Docs/HANDOFF.md` の行は1文字も変えない（行の頭に @ が無いと、HANDOFF が自動で読み込まれない）。
-   - **あるとき**：手順1で選んだ行だけを、`templates/足す行.md` の形で**いちばん下に** Edit で足す。今ある行は1文字も変えない。
+   - **あるとき**：手順1で選んだ行だけを、`templates/add-lines.md` の形で**いちばん下に** Edit で足す。今ある行は1文字も変えない。
 2. `Docs/HANDOFF.md`（無いときだけ）← `templates/HANDOFF.md.tmpl`（中身は手順5で一緒に書く。ここでは見出しだけ作り、`{…}` は空にする。日付は今日）
 3. `Docs/README.md`・`drafts/README.md`・`tools/README.md`（無いときだけ）← `templates/folders.md` の該当の2行
 4. `.claude/settings.json`
@@ -99,7 +99,7 @@ allowed-tools: Read Write(*) Edit(*) Bash(ls -A) Bash(ls -A *)
 
 ## 4. 最後の1問
 
-`templates/説明.md` の「最後の1問」を聞く。答えを待って、目安に近ければ一言ほめ、ずれていたら責めずに1行で言い直す。
+`templates/explain.md` の「最後の1問」を聞く。答えを待って、目安に近ければ一言ほめ、ずれていたら責めずに1行で言い直す。
 （試験で答えが渡されていて、相手に聞けないときは、問いだけ書いて先へ進む）
 
 ## 5. 最初の HANDOFF を一緒に書く（HANDOFF を新しく作ったときだけ）
