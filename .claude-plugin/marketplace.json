@@ -9,6 +9,11 @@
       "name": "code-starter",
       "source": "./plugins/code-starter",
       "description": "Claude Code はじめの土台。作業のフォルダに、AI への決まり（CLAUDE.md）・引き継ぎのメモ（HANDOFF）・フォルダ・守りの設定を、質問しながら作ります。"
+    },
+    {
+      "name": "git-starter",
+      "source": "./plugins/git-starter",
+      "description": "Git のはじめの記録。作業のフォルダの変更を、会話だけで記録し、前の状態に戻せるようにします。パソコンの中だけで動きます。先に code-starter が要ります。"
     }
   ]
 }

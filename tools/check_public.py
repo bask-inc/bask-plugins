@@ -30,7 +30,8 @@ SECRETS = [
     (r"-----BEGIN [A-Z ]*PRIVATE KEY-----", "秘密鍵"),
 ]
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
-EMAIL_OK = {"noreply@anthropic.com"}
+EMAIL_OK = {"noreply@anthropic.com",
+            "kiroku@localhost.invalid"}  # git-starter が記録に付ける、実在しないメール
 # 記録（コミット）に付く名前のメールは、伏せ字のアドレスだけにする（2026-12-19 個人のメールが付いていた）
 COMMIT_EMAIL_OK = re.compile(r"(.+@users\.noreply\.github\.com|noreply@github\.com|noreply@anthropic\.com)$")
 # Google ドライブ・ドキュメントの ID（1 で始まる長い英数字）

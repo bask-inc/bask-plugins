@@ -1,0 +1,10 @@
+{
+  "name": "git-starter",
+  "displayName": "Git のはじめの記録",
+  "version": "0.1.0",
+  "description": "作業のフォルダの変更を、会話だけで記録し、前の状態に戻せるようにします。パソコンの中だけで動き、外へは送りません。先に code-starter（Claude Code はじめの土台）が要ります。",
+  "author": {
+    "name": "BASK"
+  },
+  "license": "MIT"
+}
