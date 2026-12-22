@@ -24,7 +24,8 @@ TIMEOUT = 600
 
 
 def claude(cwd: Path, prompt: str, extra: list[str] | None = None) -> str:
-    cmd = ["nice", "-n", "10", "claude", "-p", prompt, "--plugin-dir", str(LOAD)] + (extra or [])
+    # 履歴を残さない（残すと、デスクトップアプリの左の一覧に試験の会話が並ぶ）
+    cmd = ["nice", "-n", "10", "claude", "-p", prompt, "--no-session-persistence", "--plugin-dir", str(LOAD)] + (extra or [])
     env = dict(os.environ, CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=TIMEOUT, env=env)
     return r.stdout + r.stderr
